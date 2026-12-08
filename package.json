@@ -3,6 +3,14 @@
   "version": "0.2.0",
   "type": "module",
   "description": "WYSIWYG SwiftUI preview without Xcode — npx init a clean project, copy sources and hot reload",
+  "homepage": "https://github.com/coolzwc/peeko#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coolzwc/peeko.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coolzwc/peeko/issues"
+  },
   "bin": {
     "peeko": "./bin/lp.mjs"
   },
