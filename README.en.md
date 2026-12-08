@@ -1,4 +1,4 @@
-![Peeko banner](assets/peeko-banner.png)
+![Peeko banner](assets/peeko-banner.jpg)
 
 # Peeko — WYSIWYG SwiftUI preview without Xcode
 
@@ -134,7 +134,7 @@ Apple Silicon is usually faster.
 
 ```
 Peeko/
-├── assets/peeko-banner.png        # brand banner (README header)
+├── assets/peeko-banner.jpg        # brand banner (README header)
 ├── package.json                   # npm package: bin + files + chokidar dep
 ├── bin/lp.mjs                     # CLI entry: attach / init / dev / verify
 ├── lib/

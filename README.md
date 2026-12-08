@@ -1,4 +1,4 @@
-![Peeko 品牌图](assets/peeko-banner.png)
+![Peeko 品牌图](assets/peeko-banner.jpg)
 
 # Peeko —— 不装 Xcode 的 SwiftUI 所见即所得预览
 
@@ -134,7 +134,7 @@ Apple Silicon 通常更快。
 
 ```
 Peeko/
-├── assets/peeko-banner.png        # 品牌横幅（README 头部）
+├── assets/peeko-banner.jpg        # 品牌横幅（README 头部）
 ├── package.json                   # npm 包：bin + files + chokidar 依赖
 ├── bin/lp.mjs                     # CLI 入口：attach / init / dev / verify
 ├── lib/
