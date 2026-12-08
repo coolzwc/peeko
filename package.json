@@ -1,0 +1,43 @@
+{
+  "name": "peeko",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "WYSIWYG SwiftUI preview without Xcode — npx init a clean project, copy sources and hot reload",
+  "bin": {
+    "peeko": "./bin/lp.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "swift/Package.swift",
+    "swift/Sources/",
+    "assets/",
+    "README.md",
+    "README.en.md"
+  ],
+  "scripts": {
+    "dev": "node bin/lp.mjs dev",
+    "init": "node bin/lp.mjs init",
+    "attach": "node bin/lp.mjs attach",
+    "verify": "node bin/lp.mjs verify",
+    "test": "node tools/selftest.mjs"
+  },
+  "keywords": [
+    "swiftui",
+    "swift",
+    "hot-reload",
+    "preview",
+    "macos",
+    "xcode-less"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chokidar": "^4.0.3"
+  }
+}

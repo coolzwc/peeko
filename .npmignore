@@ -1,0 +1,14 @@
+# Swift 构建产物（不应发布到 npm 包）
+swift/.build/
+.build/
+.swiftpm/
+.hotreload/
+
+# 开发临时文件
+node_modules/
+.DS_Store
+test.js
+*.xcodeproj
+方案梳理.md
+轻量SwiftUI预览工具PRD.md
+集成指南.md
