@@ -1,7 +1,7 @@
 # 轻量 SwiftUI 所见即所得预览工具 · PRD
 
 > ⚠️ **形态升级（2026-12-07 晚）：npx 零配置**  
-> 工具已升级为**可发布 npx 包**：`npx peeko init <目录>` 生成干净 SwiftUI 工程（零 Peeko 依赖），`npx peeko dev` 从项目 `Sources/` 自动发现入口视图（解析 `WindowGroup`）并热替换，工具链全部缓存到 `~/.peeko/`，用户工程不被污染。下文 §3.3 / FR / 验收里的 `Preview/` 目录、`npm run dev` 等描述均已过时，现行用法见 `README.md`、`集成指南.md`。
+> 工具已升级为**可发布 npx 包**：`npx peekoo init <目录>` 生成干净 SwiftUI 工程（零 Peeko 依赖），`npx peekoo dev` 从项目 `Sources/` 自动发现入口视图（解析 `WindowGroup`）并热替换，工具链全部缓存到 `~/.peeko/`，用户工程不被污染。下文 §3.3 / FR / 验收里的 `Preview/` 目录、`npm run dev` 等描述均已过时，现行用法见 `README.md`、`集成指南.md`。
 
 > ⚠️ **方案变更（2026-12-07）：L1 编译层已从 Injection 换成自研「视图即插件」**
 >

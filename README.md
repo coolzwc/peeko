@@ -12,21 +12,21 @@
 xcode-select --install                    # 只需一次，装命令行工具
 
 cd /path/to/your-swiftui-app              # ⭐ 你已有的项目，不用复制、不用改结构
-npx peeko attach                          # 就地接入（首次会编译宿主）
-npx peeko dev                             # 打开预览窗口，保存即刷新
+npx peekoo attach                          # 就地接入（首次会编译宿主）
+npx peekoo dev                             # 打开预览窗口，保存即刷新
 ```
 
 `attach` 自动扫描源码布局（SwiftPM `Sources/`、Xcode 项目的自定义目录、散装 `.swift` 都支持），从 `@main App` 的 `WindowGroup` 自动识别入口视图。配置只写在 `~/.peeko/`，**你的项目一个字节都不动**。
 
-想从零开始也可以用 `npx peeko init my-app`，生成一个干净的 SwiftUI 工程。
+想从零开始也可以用 `npx peekoo init my-app`，生成一个干净的 SwiftUI 工程。
 
 ## 界面与命令行支持中英文
 
 Peeko 的 CLI 提示、错误信息和预览窗口界面（菜单 / 设置 / 状态条）都支持中英文，默认跟随系统语言：中文环境显示中文，其余显示英文。
 
 ```bash
-PEEKO_LANG=zh npx peeko dev    # 强制中文
-PEEKO_LANG=en npx peeko dev    # 强制英文
+PEEKO_LANG=zh npx peekoo dev    # 强制中文
+PEEKO_LANG=en npx peekoo dev    # 强制英文
 ```
 
 `PEEKO_LANG` 优先级高于系统 `LANG` / `LC_ALL`；未设置时按系统语言自动判断。
@@ -35,11 +35,11 @@ PEEKO_LANG=en npx peeko dev    # 强制英文
 
 | 你做的事 | 结果 |
 |---|---|
-| `cd 已有项目 && npx peeko attach` | 就地接入：自动发现源码布局与入口视图，**项目零改动**（配置只在 `~/.peeko/`） |
-| `npx peeko init <目录>` | 也可从零生成干净 SwiftPM 工程：`Package.swift` + `Sources/<App>/`，**零 Peeko 依赖** |
+| `cd 已有项目 && npx peekoo attach` | 就地接入：自动发现源码布局与入口视图，**项目零改动**（配置只在 `~/.peeko/`） |
+| `npx peekoo init <目录>` | 也可从零生成干净 SwiftPM 工程：`Package.swift` + `Sources/<App>/`，**零 Peeko 依赖** |
 | 改 `.swift` 保存 | 🟢 热替换，约 2~5 秒，窗口自动刷新，宿主进程不重启 |
 | 写错语法 | 🛑 终端完整报错，**窗口保留上一版**，状态条变红；改对后自动回弹 |
-| `npx peeko verify` | 无界面自检（CI 可用）：编 dylib + 宿主加载，输出 `LP_SELFTEST OK` |
+| `npx peekoo verify` | 无界面自检（CI 可用）：编 dylib + 宿主加载，输出 `LP_SELFTEST OK` |
 
 **前置**：macOS 14+ · Apple Command Line Tools（`xcode-select --install`）· Node.js 18+（npx 用）。不需要完整 Xcode。
 
@@ -56,27 +56,27 @@ PEEKO_LANG=en npx peeko dev    # 强制英文
 ## 命令
 
 ```bash
-npx peeko attach                         # ⭐ 在已有项目里就地接入（项目零改动）
-npx peeko attach --sources=<目录>        # 源码不在标准位置时手动指定
-npx peeko attach --entry=RootView        # 入口发现失败时显式指定
-npx peeko init <目录>                    # 从零生成干净工程 + 首次编译宿主
-npx peeko dev                            # 开发：监听 + 热替换
-npx peeko dev --entry=RootView           # 自动发现失败时显式指定入口
-npx peeko dev --restart                  # 只用兜底档（每次都全量重编）
-npx peeko dev --once                     # 只编一次预览模块
-npx peeko sessions                       # 列出所有运行中的预览窗口
-npx peeko sessions --all                 # 列出所有项目的预览窗口
-npx peeko sessions --stop=ID             # 关闭某个窗口
-npx peeko verify                         # 无界面自检
+npx peekoo attach                         # ⭐ 在已有项目里就地接入（项目零改动）
+npx peekoo attach --sources=<目录>        # 源码不在标准位置时手动指定
+npx peekoo attach --entry=RootView        # 入口发现失败时显式指定
+npx peekoo init <目录>                    # 从零生成干净工程 + 首次编译宿主
+npx peekoo dev                            # 开发：监听 + 热替换
+npx peekoo dev --entry=RootView           # 自动发现失败时显式指定入口
+npx peekoo dev --restart                  # 只用兜底档（每次都全量重编）
+npx peekoo dev --once                     # 只编一次预览模块
+npx peekoo sessions                       # 列出所有运行中的预览窗口
+npx peekoo sessions --all                 # 列出所有项目的预览窗口
+npx peekoo sessions --stop=ID             # 关闭某个窗口
+npx peekoo verify                         # 无界面自检
 ```
 
-> 在已有项目里直接 `npx peeko init`（不带目录参数）也会自动识别为 `attach`。
+> 在已有项目里直接 `npx peekoo init`（不带目录参数）也会自动识别为 `attach`。
 
 受限沙盒环境需要在 `swift build` 加 `--disable-sandbox` 时（当前版本已默认带上，一般无需手动设置）：
 
 ```bash
-LP_BUILD_ARGS="--disable-sandbox" npx peeko init my-app
-LP_BUILD_ARGS="--disable-sandbox" npx peeko dev
+LP_BUILD_ARGS="--disable-sandbox" npx peekoo init my-app
+LP_BUILD_ARGS="--disable-sandbox" npx peekoo dev
 ```
 
 ## 状态口径（和 Xcode 预览不同，务必知道）
@@ -124,8 +124,8 @@ Apple Silicon 通常更快。
 
 ## 排错
 
-- **保存没反应**：确认 `npx peeko dev` 在跑、改的是 `attach` 探测到的源码目录（启动时日志会显示）。
-- **入口发现失败**：终端会列出检测到的 View 类型，用 `npx peeko dev --entry=类型名` 指定。
+- **保存没反应**：确认 `npx peekoo dev` 在跑、改的是 `attach` 探测到的源码目录（启动时日志会显示）。
+- **入口发现失败**：终端会列出检测到的 View 类型，用 `npx peekoo dev --entry=类型名` 指定。
 - **状态条报「缺少符号 lp_make_factory」**：重启 dev server（shim 生成被破坏）。
 - **预览代码找不到宿主 internal 类型**：预览是独立模块，跨模块只能用 `public` API。
 - **`swift build` 报 sandbox 错误**：加 `LP_BUILD_ARGS="--disable-sandbox"`。

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Peeko CLI —— npx peeko <命令>
+// Peeko CLI —— npx peekoo <命令>
 // 目标：不装 Xcode，npx 初始化干净 SwiftUI 工程，复制源码即预览。
 import { runInit } from '../lib/init.mjs'
 import { runAttach } from '../lib/attach.mjs'
@@ -13,16 +13,16 @@ if (!cmd || ['-h', '--help', 'help'].includes(cmd)) {
   console.log(`Peeko —— ${t('helpTitle')}
 
 ${t('helpUsage')}
-  ${C.cyan}npx peeko attach${C.reset}          ⭐ ${t('helpAttach')}
-  ${C.cyan}npx peeko init <dir>${C.reset}     ${t('helpInit')}
-  ${C.cyan}npx peeko dev${C.reset}            ${t('helpDev')}
-  ${C.cyan}npx peeko sessions${C.reset}       ${t('helpSessions')}
-  ${C.cyan}npx peeko sessions --stop=ID${C.reset}  ${t('helpStop')}
-  ${C.cyan}npx peeko verify${C.reset}         ${t('helpVerify')}
-  ${C.cyan}npx peeko dev --session=NAME${C.reset}  ${t('helpSessionName')}
-  ${C.cyan}npx peeko dev --once${C.reset}     ${t('helpOnce')}
-  ${C.cyan}npx peeko dev --entry=ViewName${C.reset}  ${t('helpEntry')}
-  ${C.cyan}npx peeko attach --sources=<dir>${C.reset}  ${t('helpSources')}
+  ${C.cyan}npx peekoo attach${C.reset}          ⭐ ${t('helpAttach')}
+  ${C.cyan}npx peekoo init <dir>${C.reset}     ${t('helpInit')}
+  ${C.cyan}npx peekoo dev${C.reset}            ${t('helpDev')}
+  ${C.cyan}npx peekoo sessions${C.reset}       ${t('helpSessions')}
+  ${C.cyan}npx peekoo sessions --stop=ID${C.reset}  ${t('helpStop')}
+  ${C.cyan}npx peekoo verify${C.reset}         ${t('helpVerify')}
+  ${C.cyan}npx peekoo dev --session=NAME${C.reset}  ${t('helpSessionName')}
+  ${C.cyan}npx peekoo dev --once${C.reset}     ${t('helpOnce')}
+  ${C.cyan}npx peekoo dev --entry=ViewName${C.reset}  ${t('helpEntry')}
+  ${C.cyan}npx peekoo attach --sources=<dir>${C.reset}  ${t('helpSources')}
 
 ${t('helpFlowTitle')}
   ${t('helpFlowExist')}

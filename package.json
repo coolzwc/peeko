@@ -1,5 +1,5 @@
 {
-  "name": "peeko",
+  "name": "peekoo",
   "version": "0.2.0",
   "type": "module",
   "description": "WYSIWYG SwiftUI preview without Xcode — npx init a clean project, copy sources and hot reload",
@@ -12,7 +12,7 @@
     "url": "https://github.com/coolzwc/peeko/issues"
   },
   "bin": {
-    "peeko": "./bin/lp.mjs"
+    "peekoo": "./bin/lp.mjs"
   },
   "files": [
     "bin/",

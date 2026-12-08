@@ -12,21 +12,21 @@ Like front-end development: stand inside your existing SwiftUI project, run one 
 xcode-select --install                    # once, to install Command Line Tools
 
 cd /path/to/your-swiftui-app              # ⭐ your existing project — no copying, no restructuring
-npx peeko attach                          # attach in place (builds the host on first run)
-npx peeko dev                             # open the preview window; save to refresh
+npx peekoo attach                          # attach in place (builds the host on first run)
+npx peekoo dev                             # open the preview window; save to refresh
 ```
 
 `attach` auto-detects your source layout (SwiftPM `Sources/`, custom directories from Xcode projects, or loose `.swift` files) and discovers the entry view from the `@main App`'s `WindowGroup`. Config lives only in `~/.peeko/` — **your project is not touched, byte for byte**.
 
-Starting from scratch? Use `npx peeko init my-app` to generate a clean SwiftUI project.
+Starting from scratch? Use `npx peekoo init my-app` to generate a clean SwiftUI project.
 
 ## Bilingual CLI and UI
 
 Peeko's CLI messages, errors, and preview window UI (menus / settings / status bar) support both Chinese and English. The default follows your system language: Chinese systems show Chinese, everything else shows English.
 
 ```bash
-PEEKO_LANG=zh npx peeko dev    # force Chinese
-PEEKO_LANG=en npx peeko dev    # force English
+PEEKO_LANG=zh npx peekoo dev    # force Chinese
+PEEKO_LANG=en npx peekoo dev    # force English
 ```
 
 `PEEKO_LANG` takes precedence over the system `LANG` / `LC_ALL`. If unset, the system language is used.
@@ -35,11 +35,11 @@ PEEKO_LANG=en npx peeko dev    # force English
 
 | You do | Result |
 |---|---|
-| `cd existing-project && npx peeko attach` | Attach in place: auto-detect source layout and entry view, **zero project changes** (config only in `~/.peeko/`) |
-| `npx peeko init <dir>` | Or generate a clean SwiftPM project: `Package.swift` + `Sources/<App>/`, **zero Peeko dependencies** |
+| `cd existing-project && npx peekoo attach` | Attach in place: auto-detect source layout and entry view, **zero project changes** (config only in `~/.peeko/`) |
+| `npx peekoo init <dir>` | Or generate a clean SwiftPM project: `Package.swift` + `Sources/<App>/`, **zero Peeko dependencies** |
 | Edit & save a `.swift` file | 🟢 Hot reload in ~2–5s; window refreshes, host process stays alive |
 | Introduce a syntax error | 🛑 Full error in terminal, **previous view stays on screen**, status bar turns red; auto-recovers when fixed |
-| `npx peeko verify` | Headless self-check (CI friendly): builds the dylib and loads it in the host, prints `LP_SELFTEST OK` |
+| `npx peekoo verify` | Headless self-check (CI friendly): builds the dylib and loads it in the host, prints `LP_SELFTEST OK` |
 
 **Prerequisites**: macOS 14+ · Apple Command Line Tools (`xcode-select --install`) · Node.js 18+ (for npx). No full Xcode needed.
 
@@ -56,27 +56,27 @@ A generated shim injects a factory function → all sources compile into a `.dyl
 ## Commands
 
 ```bash
-npx peeko attach                         # ⭐ attach in place to an existing project
-npx peeko attach --sources=<dir>         # specify sources manually when not in a standard location
-npx peeko attach --entry=RootView        # explicitly set the entry view if discovery fails
-npx peeko init <dir>                     # generate a clean project + build the host on first run
-npx peeko dev                            # dev: watch + hot reload
-npx peeko dev --entry=RootView           # explicitly set the entry view
-npx peeko dev --restart                  # always use the fallback (full rebuild each time)
-npx peeko dev --once                     # build the preview module once
-npx peeko sessions                       # list running preview windows
-npx peeko sessions --all                 # list preview windows across all projects
-npx peeko sessions --stop=ID             # stop a specific window
-npx peeko verify                         # headless self-check
+npx peekoo attach                         # ⭐ attach in place to an existing project
+npx peekoo attach --sources=<dir>         # specify sources manually when not in a standard location
+npx peekoo attach --entry=RootView        # explicitly set the entry view if discovery fails
+npx peekoo init <dir>                     # generate a clean project + build the host on first run
+npx peekoo dev                            # dev: watch + hot reload
+npx peekoo dev --entry=RootView           # explicitly set the entry view
+npx peekoo dev --restart                  # always use the fallback (full rebuild each time)
+npx peekoo dev --once                     # build the preview module once
+npx peekoo sessions                       # list running preview windows
+npx peekoo sessions --all                 # list preview windows across all projects
+npx peekoo sessions --stop=ID             # stop a specific window
+npx peekoo verify                         # headless self-check
 ```
 
-> Running `npx peeko init` with no directory inside an existing project is treated as `attach`.
+> Running `npx peekoo init` with no directory inside an existing project is treated as `attach`.
 
 In restricted sandboxes where `swift build` needs `--disable-sandbox` (now enabled by default, so usually unnecessary):
 
 ```bash
-LP_BUILD_ARGS="--disable-sandbox" npx peeko init my-app
-LP_BUILD_ARGS="--disable-sandbox" npx peeko dev
+LP_BUILD_ARGS="--disable-sandbox" npx peekoo init my-app
+LP_BUILD_ARGS="--disable-sandbox" npx peekoo dev
 ```
 
 ## State semantics (different from Xcode Previews — please note)
@@ -124,8 +124,8 @@ Apple Silicon is usually faster.
 
 ## Troubleshooting
 
-- **Saving does nothing**: make sure `npx peeko dev` is running and you're editing the source directory detected by `attach` (shown in startup logs).
-- **Entry discovery fails**: the terminal lists detected View types; specify one with `npx peeko dev --entry=<TypeName>`.
+- **Saving does nothing**: make sure `npx peekoo dev` is running and you're editing the source directory detected by `attach` (shown in startup logs).
+- **Entry discovery fails**: the terminal lists detected View types; specify one with `npx peekoo dev --entry=<TypeName>`.
 - **Status bar says "missing symbol lp_make_factory"**: restart the dev server (shim generation was corrupted).
 - **Preview code can't see host `internal` types**: the preview is a separate module — only `public` APIs are visible across modules.
 - **`swift build` reports a sandbox error**: add `LP_BUILD_ARGS="--disable-sandbox"`.
